@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stores & Locations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --primary-hover: #ff5252;
+      --bg: #f7f9fc;
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* SEARCH & FILTER CONTROLS */
+    .controls-wrapper {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* LOCATION CHIPS / FILTERS */
+    .location-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .location-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #edf2f7;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* STORES GRID */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .store-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .store-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .store-banner {
+      height: 120px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-open {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-closed {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .store-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .store-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .store-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .store-rating {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #fff9db;
+      color: #f59f00;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .store-location {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .store-details {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px dashed var(--border-color);
+      border-bottom: 1px dashed var(--border-color);
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .store-action-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .store-action-btn:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header class="page-header">
+      <h1 class="page-title">Explore Stores 🏪</h1>
+      <p class="page-subtitle">Find registered stores near your area and order directly</p>
+    </header>
+
+    <!-- SEARCH & LOCATIONS FILTER -->
+    <div class="controls-wrapper">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="storeSearch" class="search-input" placeholder="Search store name, category, or address...">
+      </div>
+
+      <div class="location-filters" id="locationFilters">
+        <button class="filter-chip active" data-location="all">All Locations</button>
+        <button class="filter-chip" data-location="gwarimpa">Gwarimpa</button>
+        <button class="filter-chip" data-location="karu">Karu Site</button>
+        <button class="filter-chip" data-location="jikwoyi">Jikwoyi</button>
+        <button class="filter-chip" data-location="wuse">Wuse 2</button>
+        <button class="filter-chip" data-location="maitama">Maitama</button>
+      </div>
+    </div>
+
+    <!-- STORES GRID -->
+    <main class="stores-grid" id="storesGrid">
+
+      <!-- STORE 1 -->
+      <div class="store-card" data-location="gwarimpa">
+        <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80');">
+          <span class="status-badge status-open">Open</span>
+        </div>
+        <div class="store-content">
+          <div class="store-header">
+            <h2 class="store-name">FreshBites Mart</h2>
+            <div class="store-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+          </div>
+          <div class="store-location">
+            <i class="fa-solid fa-location-dot"></i> House 14, 3rd Avenue, Gwarimpa
+          </div>
+          <div class="store-details">
+            <div class="detail-item"><i class="fa-solid fa-box"></i> Groceries</div>
+            <div class="detail-item"><i class="fa-solid fa-clock"></i> 25–40 mins</div>
+            <div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦800 rider</div>
+          </div>
+          <button class="store-action-btn">
+            <span>Shop Store</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STORE 2 -->
+      <div class="store-card" data-location="karu">
+        <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80');">
+          <span class="status-badge status-open">Open</span>
+        </div>
+        <div class="store-content">
+          <div class="store-header">
+            <h2 class="store-name">Mama's Kitchen & Bakery</h2>
+            <div class="store-rating"><i class="fa-solid fa-star"></i> 4.6</div>
+          </div>
+          <div class="store-location">
+            <i class="fa-solid fa-location-dot"></i> Block B Market, Karu Site
+          </div>
+          <div class="store-details">
+            <div class="detail-item"><i class="fa-solid fa-utensils"></i> Food & Bakery</div>
+            <div class="detail-item"><i class="fa-solid fa-clock"></i> 30–45 mins</div>
+            <div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦700 rider</div>
+          </div>
+          <button class="store-action-btn">
+            <span>Shop Store</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STORE 3 -->
+      <div class="store-card" data-location="jikwoyi">
+        <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=600&q=80');">
+          <span class="status-badge status-open">Open</span>
+        </div>
+        <div class="store-content">
+          <div class="store-header">
+            <h2 class="store-name">Jikwoyi Tech & Accessories</h2>
+            <div class="store-rating"><i class="fa-solid fa-star"></i> 4.5</div>
+          </div>
+          <div class="store-location">
+            <i class="fa-solid fa-location-dot"></i> Phase 1 Hub, Jikwoyi
+          </div>
+          <div class="store-details">
+            <div class="detail-item"><i class="fa-solid fa-mobile-screen"></i> Electronics</div>
+            <div class="detail-item"><i class="fa-solid fa-clock"></i> 20–35 mins</div>
+            <div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦600 rider</div>
+          </div>
+          <button class="store-action-btn">
+            <span>Shop Store</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STORE 4 -->
+      <div class="store-card" data-location="wuse">
+        <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80');">
+          <span class="status-badge status-closed">Closed</span>
+        </div>
+        <div class="store-content">
+          <div class="store-header">
+            <h2 class="store-name">Urban Threads Boutique</h2>
+            <div class="store-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+          </div>
+          <div class="store-location">
+            <i class="fa-solid fa-location-dot"></i> Aminu Kano Crescent, Wuse 2
+          </div>
+          <div class="store-details">
+            <div class="detail-item"><i class="fa-solid fa-shirt"></i> Fashion</div>
+            <div class="detail-item"><i class="fa-solid fa-clock"></i> Opens 9 AM</div>
+            <div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦1,000 rider</div>
+          </div>
+          <button class="store-action-btn" disabled style="opacity: 0.6; cursor: not-allowed;">
+            <span>Opens Tomorrow</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STORE 5 -->
+      <div class="store-card" data-location="maitama">
+        <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&q=80');">
+          <span class="status-badge status-open">Open</span>
+        </div>
+        <div class="store-content">
+          <div class="store-header">
+            <h2 class="store-name">GreenLeaf Organics</h2>
+            <div class="store-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+          </div>
+          <div class="store-location">
+            <i class="fa-solid fa-location-dot"></i> Maitama Shopping Complex
+          </div>
+          <div class="store-details">
+            <div class="detail-item"><i class="fa-solid fa-leaf"></i> Health & Wellness</div>
+            <div class="detail-item"><i class="fa-solid fa-clock"></i> 30–50 mins</div>
+            <div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦1,200 rider</div>
+          </div>
+          <button class="store-action-btn">
+            <span>Shop Store</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // LOCATION FILTERING LOGIC
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const storeCards = document.querySelectorAll('.store-card');
+    const searchInput = document.getElementById('storeSearch');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const selectedLoc = chip.getAttribute('data-location');
+        filterStores(selectedLoc, searchInput.value.toLowerCase());
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const activeLoc = document.querySelector('.filter-chip.active').getAttribute('data-location');
+      filterStores(activeLoc, e.target.value.toLowerCase());
+    });
+
+    function filterStores(location, query) {
+      storeCards.forEach(card => {
+        const cardLoc = card.getAttribute('data-location');
+        const cardText = card.innerText.toLowerCase();
+
+        const matchesLoc = location === 'all' || cardLoc === location;
+        const matchesQuery = cardText.includes(query);
+
+        if (matchesLoc && matchesQuery) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

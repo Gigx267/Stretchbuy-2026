@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>StretchBuy — Your neighbourhood market, now online</title>
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+  <link rel="shortcut icon" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+  <!-- Icons & Typography -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+    body { background: #f9f3e5; color: #18542a; padding-bottom: 80px; overflow-x: hidden; background-image: radial-gradient(rgba(24,84,42,0.12) 10%, transparent 11%); background-size: 28px 28px; background-position: 0 0; }
+
+    /* ----- variables (cartoon theme) ----- */
+    :root {
+      --sunshine: #ffc926;
+      --cream: #f9f3e5;
+      --crisp-carrot: #f96015;
+      --tomato-burst: #d52518;
+      --forest-green: #18542a;
+      --kiwi: #9abc05;
+      --white: #ffffff;
+      --cartoon-border: 3.5px solid #18542a;
+      --cartoon-shadow-sm: 4px 4px 0px #18542a;
+      --cartoon-shadow-md: 6px 6px 0px #18542a;
+      --cartoon-shadow-lg: 10px 10px 0px #18542a;
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 50px;
+      --ease-pop: cubic-bezier(0.34, 1.75, 0.64, 1);
+    }
+
+    /* ----- header & nav (fixed) ----- */
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .nav-container {
+      background: #f9f3e5;
+      border: 3.5px solid #18542a;
+      box-shadow: 6px 6px 0px #18542a;
+      border-radius: 50px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.34, 1.75, 0.64, 1);
+      position: relative;
+    }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.3s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .brand-logo:hover { transform: scale(1.05) rotate(-2deg); }
+    .brand-icon { width: 42px; height: 42px; background: #f96015; border: 3.5px solid #18542a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #fff; box-shadow: 2px 2px 0px #18542a; }
+    .brand-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; color: #18542a; }
+    .brand-name span { color: #f96015; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: #18542a; font-weight: 600; font-size: 1rem; padding: 6px 14px; border-radius: 20px; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .nav-links a:hover, .nav-links a.active { background: #ffc926; color: #18542a; border: 2px solid #18542a; box-shadow: 2px 2px 0px #18542a; transform: translateY(-2px) rotate(-1deg); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle { display: none; background: #ffc926; border: 3.5px solid #18542a; border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; color: #18542a; box-shadow: 4px 4px 0px #18542a; cursor: pointer; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); align-items: center; justify-content: center; }
+    .menu-toggle:hover { transform: scale(1.08) rotate(4deg); background: #9abc05; color: #fff; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; background: #ffc926; border: 3.5px solid #18542a; box-shadow: 4px 4px 0px #18542a; display: flex; align-items: center; justify-content: center; color: #18542a; cursor: pointer; position: relative; font-size: 1.1rem; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .icon-btn:hover { transform: translateY(-3px) scale(1.08) rotate(5deg); box-shadow: 6px 6px 0px #18542a; background: #9abc05; color: #fff; }
+    .badge-count { position: absolute; top: -4px; right: -4px; background: #d52518; color: #fff; font-size: 0.75rem; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid #18542a; box-shadow: 1px 1px 0px #18542a; }
+
+    /* mobile drawer */
+    .mobile-drawer { position: fixed; top: 0; left: -100%; width: 280px; height: 100%; background: #f9f3e5; border-right: 3.5px solid #18542a; box-shadow: 8px 0 0 #18542a; padding: 2rem 1.5rem; transition: left 0.4s cubic-bezier(0.34, 1.75, 0.64, 1); z-index: 9999; overflow-y: auto; }
+    .mobile-drawer.open { left: 0; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .drawer-brand { font-size: 1.4rem; font-weight: 700; color: #18542a; }
+    .drawer-brand span { color: #f96015; }
+    .drawer-close { background: #d52518; border: 2px solid #18542a; border-radius: 50%; width: 38px; height: 38px; color: #fff; font-size: 1.1rem; box-shadow: 2px 2px 0px #18542a; cursor: pointer; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .drawer-close:hover { transform: rotate(90deg) scale(1.1); }
+    .drawer-nav { display: flex; flex-direction: column; gap: 0.8rem; }
+    .drawer-nav a { text-decoration: none; font-size: 1.1rem; font-weight: 600; color: #18542a; padding: 12px 16px; border-radius: 16px; border: 2px solid transparent; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); display: flex; align-items: center; }
+    .drawer-nav a:hover, .drawer-nav a.active { background: #ffc926; border: 2px solid #18542a; box-shadow: 3px 3px 0px #18542a; transform: translateX(4px); }
+    .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(24,84,42,0.4); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 9998; }
+    .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+
+    /* container */
+    .container { max-width: 1200px; margin: 1.5rem auto 0 auto; padding: 0 1.5rem; }
+
+    /* page title card */
+    .page-title-card {
+      background: #fff;
+      border: 3.5px solid #18542a;
+      border-radius: 32px;
+      padding: 2rem 2.5rem;
+      box-shadow: 10px 10px 0px #18542a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .page-title-content h1 { font-size: 2.4rem; color: #18542a; font-weight: 700; }
+    .page-title-content h1 span { color: #f96015; }
+    .page-title-content p { font-size: 1.1rem; color: #333; }
+    .hero-sticker { background: #ffc926; border: 3.5px solid #18542a; padding: 8px 20px; border-radius: 50px; font-weight: 700; font-size: 1rem; box-shadow: 4px 4px 0px #18542a; display: flex; align-items: center; gap: 8px; }
+
+    /* controls: search + chips */
+    .controls-card { margin-bottom: 2.5rem; }
+    .location-search-bar {
+      background: #fff;
+      border: 3.5px solid #18542a;
+      border-radius: 60px;
+      padding: 0.4rem 0.4rem 0.4rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      box-shadow: 4px 4px 0px #18542a;
+      margin-bottom: 1.2rem;
+      transition: all 0.2s ease;
+    }
+    .location-search-bar:focus-within { box-shadow: 6px 6px 0px #18542a; border-color: #f96015; }
+    .search-icon { color: #18542a; font-size: 1.2rem; margin-right: 0.2rem; }
+    .location-search-bar input { flex: 1; border: none; background: transparent; padding: 0.85rem 0.2rem; font-size: 1rem; outline: none; min-width: 140px; color: #0f172a; font-weight: 500; font-family: 'Fredoka', sans-serif; }
+    .location-search-bar input::placeholder { color: #94a3b8; font-weight: 400; }
+
+    .filter-chips-wrapper { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-chip {
+      background: #fff;
+      border: 3.5px solid #18542a;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #18542a;
+      box-shadow: 3px 3px 0px #18542a;
+      cursor: pointer;
+      transition: all 0.15s cubic-bezier(0.34, 1.75, 0.64, 1);
+      font-family: 'Fredoka', sans-serif;
+    }
+    .filter-chip.active { background: #ffc926; transform: translateY(-3px); box-shadow: 4px 4px 0px #18542a; }
+    .filter-chip:hover { transform: translateY(-2px) scale(1.02); background: #ffc926; }
+
+    /* stores grid */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .store-card {
+      background: #fff;
+      border: 3.5px solid #18542a;
+      border-radius: 28px;
+      box-shadow: 6px 6px 0px #18542a;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.34, 1.75, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .store-card:hover { transform: translateY(-8px) rotate(0.5deg); box-shadow: 10px 10px 0px #18542a; }
+    .store-banner { height: 150px; background-size: cover; background-position: center; position: relative; }
+    .status-badge { position: absolute; top: 14px; right: 14px; background: #9abc05; color: #fff; padding: 4px 16px; border-radius: 30px; border: 2px solid #18542a; box-shadow: 2px 2px 0px #18542a; font-weight: 700; font-size: 0.8rem; }
+    .status-closed { background: #d52518; }
+    .store-content { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .store-header { display: flex; justify-content: space-between; align-items: center; }
+    .store-name { font-size: 1.3rem; color: #18542a; font-weight: 700; }
+    .store-rating { background: #ffc926; padding: 2px 12px; border-radius: 30px; border: 2px solid #18542a; box-shadow: 2px 2px 0px #18542a; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
+    .store-location-text { font-size: 0.9rem; color: #333; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .store-details-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 6px 0 10px 0; }
+    .detail-item { background: #f9f3e5; padding: 4px 14px; border-radius: 40px; border: 2px solid #18542a; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .cartoon-btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; background: #f96015; color: #fff; border: 3.5px solid #18542a; box-shadow: 4px 4px 0px #18542a; cursor: pointer; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); width: fit-content; text-decoration: none; margin-top: 4px; }
+    .cartoon-btn:hover { transform: scale(1.05) rotate(-2deg); box-shadow: 6px 6px 0px #18542a; background: #ffc926; color: #18542a; }
+    .cartoon-btn.disabled { opacity: 0.7; pointer-events: none; background: #aaa; }
+
+    /* service notice (inside sheet) */
+    .service-notice { margin: 1.2rem 0; display: flex; flex-direction: column; gap: 0.8rem; }
+    .notice-card { background: #fff; border: 3px solid #18542a; border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 3px 3px 0px #18542a; }
+    .notice-icon { font-size: 1.6rem; color: #f96015; }
+    .notice-text strong { color: #18542a; font-weight: 700; display: block; }
+    .notice-text p { font-size: 0.9rem; color: #333; margin: 0; }
+
+    /* checkout overlay & sheet (reuse) */
+    .checkout-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(24,84,42,0.6); backdrop-filter: blur(4px); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .checkout-overlay.active { opacity: 1; pointer-events: auto; }
+    .checkout-sheet { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%); width: 100%; max-width: 520px; background: #f9f3e5; border-top: 3.5px solid #18542a; border-left: 3.5px solid #18542a; border-right: 3.5px solid #18542a; border-top-left-radius: 36px; border-top-right-radius: 36px; padding: 2rem 2rem 2.5rem; box-shadow: 0px -10px 0px #18542a; z-index: 2001; transition: transform 0.4s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .checkout-overlay.active .checkout-sheet { transform: translateX(-50%) translateY(0); }
+    .sheet-handle { width: 50px; height: 6px; background: #18542a; border-radius: 3px; margin: 0 auto 1.5rem auto; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .sheet-title { font-size: 1.6rem; font-weight: 700; color: #18542a; }
+    .close-sheet { background: #d52518; color: #fff; border: 2px solid #18542a; box-shadow: 2px 2px 0px #18542a; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .close-sheet:hover { transform: scale(1.1) rotate(90deg); }
+    .checkout-step { margin-bottom: 1rem; }
+    .step-label { font-size: 0.85rem; font-weight: 700; color: #f96015; text-transform: uppercase; margin-bottom: 6px; }
+    .cartoon-select { width: 100%; padding: 14px 18px; border-radius: 16px; border: 3.5px solid #18542a; box-shadow: 3px 3px 0px #18542a; background: #fff; color: #18542a; font-size: 1rem; font-weight: 600; outline: none; cursor: pointer; }
+    .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pay-card { border: 3.5px solid #18542a; background: #fff; color: #18542a; border-radius: 16px; padding: 12px; text-align: center; cursor: pointer; box-shadow: 3px 3px 0px #18542a; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .pay-card.selected { background: #ffc926; color: #18542a; transform: translateY(-3px); box-shadow: 4px 4px 0px #18542a; }
+    .pay-card i { font-size: 1.3rem; color: #18542a; margin-bottom: 4px; display: block; }
+    .pay-card span { font-size: 0.8rem; font-weight: 700; }
+    .checkout-summary { background: #fff; border: 3.5px solid #18542a; box-shadow: 3px 3px 0px #18542a; border-radius: 16px; padding: 1.2rem; margin: 1.2rem 0; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; color: #18542a; }
+    .summary-row.total { font-size: 1.2rem; font-weight: 700; color: #d52518; border-top: 2px dashed #18542a; padding-top: 8px; margin-top: 8px; }
+    .pay-now-btn { width: 100%; padding: 16px; border-radius: 50px; background: #f96015; color: #fff; font-size: 1.1rem; font-weight: 700; border: 3.5px solid #18542a; box-shadow: 6px 6px 0px #18542a; cursor: pointer; transition: all 0.2s cubic-bezier(0.34, 1.75, 0.64, 1); }
+    .pay-now-btn:hover { transform: scale(1.03) rotate(-1deg); box-shadow: 10px 10px 0px #18542a; background: #ffc926; color: #18542a; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .page-title-card { flex-direction: column; align-items: flex-start; }
+      .page-title-content h1 { font-size: 1.8rem; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 1rem; }
+      .page-title-card { padding: 1.5rem; }
+      .filter-chips-wrapper { gap: 6px; }
+      .filter-chip { font-size: 0.8rem; padding: 6px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <div class="drawer-brand">STRETCH<span>BUY</span></div>
+    <button class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html"><i class="fa-solid fa-house" style="margin-right: 12px;"></i> Home</a>
+    <a href="Shop.html" class="active"><i class="fa-solid fa-location-dot" style="margin-right: 12px;"></i> Locations</a>
+    <a href="Shop.html"><i class="fa-solid fa-magnifying-glass" style="margin-right: 12px;"></i> Find Stores</a>
+    <a href="about.html"><i class="fa-solid fa-heart" style="margin-right: 12px;"></i> About Us</a>
+  </nav>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-container">
+    <a href="#" class="brand-logo">
+      <div class="brand-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+      <div class="brand-name">STRETCH<span>BUY</span></div>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shop.html" class="active">Locations</a></li>
+        <li><a href="Shop.html">Find Stores</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="openCartBtn" aria-label="Open service info"><i class="fa-regular fa-circle-question"></i></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- PAGE TITLE -->
+
+
+  <!-- SEARCH & FILTERS -->
+  <section class="controls-card">
+    <div class="location-search-bar">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="storeSearch" placeholder="Search store name, items, or address...">
+    </div>
+    <div class="filter-chips-wrapper" id="locationFilters">
+      <button class="filter-chip active" data-location="all">All Locations 🌍</button>
+      <button class="filter-chip" data-location="gwarimpa">Gwarimpa</button>
+      <button class="filter-chip" data-location="karu">Karu Site</button>
+      <button class="filter-chip" data-location="jikwoyi">Jikwoyi</button>
+      <button class="filter-chip" data-location="wuse">Wuse 2</button>
+      <button class="filter-chip" data-location="maitama">Maitama</button>
+    </div>
+  </section>
+
+  <!-- STORES GRID -->
+  <section class="stores-grid" id="storesGrid">
+
+    <div class="store-card" data-location="gwarimpa">
+      <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80');">
+        <span class="status-badge status-open">Open</span>
+      </div>
+      <div class="store-content">
+        <div class="store-header"><h2 class="store-name">FreshBites Mart</h2><div class="store-rating"><i class="fa-solid fa-star"></i> 4.8</div></div>
+        <div class="store-location-text"><i class="fa-solid fa-location-dot"></i> House 14, 3rd Avenue, Gwarimpa</div>
+        <div class="store-details-bar"><div class="detail-item"><i class="fa-solid fa-box"></i> Groceries</div><div class="detail-item"><i class="fa-solid fa-clock"></i> 25–40 mins</div><div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦800 rider</div></div>
+        <a href="Gwarimpa.html" class="cartoon-btn">Shop Store <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="store-card" data-location="karu">
+      <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80');">
+        <span class="status-badge status-open">Open</span>
+      </div>
+      <div class="store-content">
+        <div class="store-header"><h2 class="store-name">Mama's Kitchen & Bakery</h2><div class="store-rating"><i class="fa-solid fa-star"></i> 4.6</div></div>
+        <div class="store-location-text"><i class="fa-solid fa-location-dot"></i> Block B Market, Karu Site</div>
+        <div class="store-details-bar"><div class="detail-item"><i class="fa-solid fa-utensils"></i> Bakery</div><div class="detail-item"><i class="fa-solid fa-clock"></i> 30–45 mins</div><div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦700 rider</div></div>
+        <a href="Karu.html" class="cartoon-btn">Shop Store <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="store-card" data-location="jikwoyi">
+      <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=600&q=80');">
+        <span class="status-badge status-open">Open</span>
+      </div>
+      <div class="store-content">
+        <div class="store-header"><h2 class="store-name">Jikwoyi Tech & Superstore</h2><div class="store-rating"><i class="fa-solid fa-star"></i> 4.5</div></div>
+        <div class="store-location-text"><i class="fa-solid fa-location-dot"></i> Phase 1 Hub, Jikwoyi</div>
+        <div class="store-details-bar"><div class="detail-item"><i class="fa-solid fa-mobile-screen"></i> Essentials</div><div class="detail-item"><i class="fa-solid fa-clock"></i> 20–35 mins</div><div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦600 rider</div></div>
+        <a href="Jikwoyi.html" class="cartoon-btn">Shop Store <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="store-card" data-location="wuse">
+      <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80');">
+        <span class="status-badge status-closed">Closed</span>
+      </div>
+      <div class="store-content">
+        <div class="store-header"><h2 class="store-name">Urban Threads & Supermarket</h2><div class="store-rating"><i class="fa-solid fa-star"></i> 4.9</div></div>
+        <div class="store-location-text"><i class="fa-solid fa-location-dot"></i> Aminu Kano Crescent, Wuse 2</div>
+        <div class="store-details-bar"><div class="detail-item"><i class="fa-solid fa-shirt"></i> Fashion</div><div class="detail-item"><i class="fa-solid fa-clock"></i> Opens 9 AM</div><div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦1,000 rider</div></div>
+        <a href="#" class="cartoon-btn disabled">Opens Tomorrow 🌙</a>
+      </div>
+    </div>
+
+    <div class="store-card" data-location="maitama">
+      <div class="store-banner" style="background-image: url('https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&q=80');">
+        <span class="status-badge status-open">Open</span>
+      </div>
+      <div class="store-content">
+        <div class="store-header"><h2 class="store-name">GreenLeaf Organics</h2><div class="store-rating"><i class="fa-solid fa-star"></i> 4.7</div></div>
+        <div class="store-location-text"><i class="fa-solid fa-location-dot"></i> Maitama Shopping Complex</div>
+        <div class="store-details-bar"><div class="detail-item"><i class="fa-solid fa-leaf"></i> Wellness</div><div class="detail-item"><i class="fa-solid fa-clock"></i> 30–50 mins</div><div class="detail-item"><i class="fa-solid fa-motorcycle"></i> ₦1,200 rider</div></div>
+        <a href="#" class="cartoon-btn">Shop Store <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- CUSTOMER SERVICE / PAYMENT SHEET -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Payment & Delivery Info ℹ️</div>
+      <button class="close-sheet" id="closeSheetBtn" aria-label="Close Info"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="checkout-step">
+      <div class="step-label">Select Delivery Location</div>
+      <select class="cartoon-select">
+        <option value="gwarimpa">Gwarimpa - House 14, 3rd Avenue</option>
+        <option value="karu">Karu Site - Block B Market</option>
+        <option value="jikwoyi">Jikwoyi Phase 1 Hub</option>
+      </select>
+    </div>
+    <div class="service-notice">
+      <div class="notice-card"><div class="notice-icon"><i class="fa-solid fa-store"></i></div><div class="notice-text"><strong>1. Pay Store First</strong><p>Payment for items (₦13,700) is made directly to the store before dispatch.</p></div></div>
+      <div class="notice-card"><div class="notice-icon"><i class="fa-solid fa-motorcycle"></i></div><div class="notice-text"><strong>2. Pay Rider on Delivery</strong><p>The rider fee (₦800) is paid directly to the delivery rider upon arrival.</p></div></div>
+    </div>
+    <div class="checkout-step">
+      <div class="step-label">Store Item Payment Method</div>
+      <div class="payment-options">
+        <div class="pay-card selected" onclick="selectPay(this)"><i class="fa-solid fa-credit-card"></i><span>Card</span></div>
+        <div class="pay-card" onclick="selectPay(this)"><i class="fa-solid fa-building-columns"></i><span>Transfer</span></div>
+      </div>
+    </div>
+    <div class="checkout-summary">
+      <div class="summary-row"><span>Items Total (Pay Now)</span><span>₦13,700</span></div>
+      <div class="summary-row"><span>Rider Fee (Pay on Delivery)</span><span>₦800</span></div>
+      <div class="summary-row total"><span>Total Order</span><span>₦14,500</span></div>
+    </div>
+    <button class="pay-now-btn" onclick="processPayment()">Pay Store Item Fee • ₦13,700 🎉</button>
+  </div>
+</div>
+
+<script>
+  // MOBILE DRAWER
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+  if (menuToggle) { menuToggle.addEventListener('click', () => { mobileDrawer.classList.add('open'); drawerOverlay.classList.add('active'); }); }
+  if (drawerCloseBtn) { drawerCloseBtn.addEventListener('click', () => { mobileDrawer.classList.remove('open'); drawerOverlay.classList.remove('active'); }); }
+  if (drawerOverlay) { drawerOverlay.addEventListener('click', () => { mobileDrawer.classList.remove('open'); drawerOverlay.classList.remove('active'); }); }
+
+  // CHECKOUT SHEET
+  const openCartBtn = document.getElementById('openCartBtn');
+  const checkoutOverlay = document.getElementById('checkoutOverlay');
+  const closeSheetBtn = document.getElementById('closeSheetBtn');
+  if (openCartBtn) { openCartBtn.addEventListener('click', () => { checkoutOverlay.classList.add('active'); }); }
+  if (closeSheetBtn) { closeSheetBtn.addEventListener('click', () => { checkoutOverlay.classList.remove('active'); }); }
+  if (checkoutOverlay) { checkoutOverlay.addEventListener('click', (e) => { if (e.target === checkoutOverlay) checkoutOverlay.classList.remove('active'); }); }
+
+  function selectPay(el) { document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); }
+  function processPayment() { alert("Redirecting to store payment gateway..."); }
+
+  // FILTER + SEARCH
+  const filterChips = document.querySelectorAll('.filter-chip');
+  const storeCards = document.querySelectorAll('.store-card');
+  const searchInput = document.getElementById('storeSearch');
+
+  function filterStores(location, query) {
+    storeCards.forEach(card => {
+      const cardLoc = card.getAttribute('data-location');
+      const cardText = card.innerText.toLowerCase();
+      const matchesLoc = location === 'all' || cardLoc === location;
+      const matchesQuery = cardText.includes(query);
+      card.style.display = (matchesLoc && matchesQuery) ? 'flex' : 'none';
+    });
+  }
+
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const loc = chip.getAttribute('data-location');
+      const q = searchInput ? searchInput.value.toLowerCase() : '';
+      filterStores(loc, q);
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const activeChip = document.querySelector('.filter-chip.active');
+      const loc = activeChip ? activeChip.getAttribute('data-location') : 'all';
+      filterStores(loc, e.target.value.toLowerCase());
+    });
+  }
+</script>
+</body>
+</html>

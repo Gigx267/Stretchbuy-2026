@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>StretchBuy —Your neighbourhood market, now online </title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+  <link rel="shortcut icon" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <!-- Icons & Typography -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sunshine: #ffc926;
+      --cream: #f9f3e5;
+      --crisp-carrot: #f96015;
+      --tomato-burst: #d52518;
+      --forest-green: #18542a;
+      --kiwi: #9abc05;
+      --white: #ffffff;
+
+      --cartoon-bg: var(--cream);
+      --cartoon-card: #ffffff;
+      --cartoon-ink: #18542a;
+      --cartoon-border: 3.5px solid var(--forest-green);
+      --cartoon-shadow-sm: 4px 4px 0px var(--forest-green);
+      --cartoon-shadow-md: 6px 6px 0px var(--forest-green);
+      --cartoon-shadow-lg: 10px 10px 0px var(--forest-green);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 50px;
+      --ease-pop: cubic-bezier(0.34, 1.75, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cartoon-bg);
+      color: var(--cartoon-ink);
+      padding-bottom: 80px;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(24, 84, 42, 0.15) 10%, transparent 11%);
+      background-size: 28px 28px;
+      background-position: 0 0;
+    }
+
+    /* ---- HEADER & NAV ---- */
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-container {
+      background: var(--cream);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-md);
+      border-radius: var(--radius-pill);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-pop);
+      position: relative;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-pop);
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--crisp-carrot);
+      border: var(--cartoon-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--white);
+      box-shadow: 2px 2px 0px var(--forest-green);
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--forest-green);
+    }
+
+    .brand-name span {
+      color: var(--crisp-carrot);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--forest-green);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--sunshine);
+      color: var(--forest-green);
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--sunshine);
+      border: var(--cartoon-border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      color: var(--forest-green);
+      box-shadow: var(--cartoon-shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.08) rotate(4deg);
+      background: var(--kiwi);
+      color: var(--white);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--sunshine);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest-green);
+      cursor: pointer;
+      position: relative;
+      font-size: 1.1rem;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-3px) scale(1.08) rotate(5deg);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--kiwi);
+      color: var(--white);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--tomato-burst);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--forest-green);
+      box-shadow: 1px 1px 0px var(--forest-green);
+    }
+
+    /* ---- MOBILE DRAWER ---- */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 280px;
+      height: 100%;
+      background: var(--cream);
+      border-right: var(--cartoon-border);
+      box-shadow: 8px 0 0 var(--forest-green);
+      padding: 2rem 1.5rem;
+      transition: left 0.4s var(--ease-pop);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .drawer-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .drawer-brand span {
+      color: var(--crisp-carrot);
+    }
+
+    .drawer-close {
+      background: var(--tomato-burst);
+      border: 2px solid var(--forest-green);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      color: var(--white);
+      font-size: 1.1rem;
+      box-shadow: 2px 2px 0px var(--forest-green);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .drawer-close:hover {
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .drawer-nav a {
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--forest-green);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: all 0.2s var(--ease-pop);
+      display: flex;
+      align-items: center;
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a.active {
+      background: var(--sunshine);
+      border: 2px solid var(--forest-green);
+      box-shadow: 3px 3px 0px var(--forest-green);
+      transform: translateX(4px);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(24, 84, 42, 0.4);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9998;
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ---- MAIN LAYOUT CONTAINER ---- */
+    .container {
+      max-width: 1200px;
+      margin: 1.5rem auto 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 2rem;
+      background: var(--cartoon-card);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      box-shadow: var(--cartoon-shadow-lg);
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      color: var(--forest-green);
+      margin: 1rem 0;
+      font-weight: 700;
+    }
+
+    .hero-content h1 span {
+      color: var(--crisp-carrot);
+      text-decoration: underline cubic-bezier(0.34, 1.75, 0.64, 1);
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #333;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--crisp-carrot);
+      color: var(--white);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .hero-btn:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    .hero-btn-outline {
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--cream);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-lg);
+      height: 260px;
+      box-shadow: var(--cartoon-shadow-md);
+      position: relative;
+      transform: rotate(2deg);
+    }
+
+    .emoji-big {
+      font-size: 7rem;
+      filter: drop-shadow(4px 4px 0px var(--forest-green));
+      animation: floatEmoji 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatEmoji {
+      from { transform: translateY(0px) rotate(-3deg); }
+      to { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    /* ---- SECTION HEADERS ---- */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-sticker {
+      background: var(--kiwi);
+      color: var(--white);
+      border: var(--cartoon-border);
+      padding: 4px 14px;
+      border-radius: 30px;
+      box-shadow: var(--cartoon-shadow-sm);
+      transform: rotate(-2deg);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    /* ---- LOCATION SEARCH BAR (replaces categories) ---- */
+    .location-search-bar {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: 60px;
+      padding: 0.4rem 0.4rem 0.4rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      box-shadow: var(--cartoon-shadow-sm);
+      margin-bottom: 1.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .location-search-bar:focus-within {
+      box-shadow: var(--cartoon-shadow-md);
+      border-color: var(--crisp-carrot);
+    }
+
+    .search-icon {
+      color: var(--forest-green);
+      font-size: 1.2rem;
+      margin-right: 0.2rem;
+    }
+
+    .location-search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.85rem 0.2rem;
+      font-size: 1rem;
+      outline: none;
+      min-width: 140px;
+      color: #0f172a;
+      font-weight: 500;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .location-search-bar input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .locate-btn {
+      background: var(--crisp-carrot);
+      border: var(--cartoon-border);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-pop);
+      box-shadow: var(--cartoon-shadow-sm);
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .locate-btn i {
+      font-size: 1rem;
+    }
+
+    .locate-btn:hover {
+      transform: scale(1.04) rotate(-1deg);
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    .locate-btn:active {
+      transform: scale(0.96);
+    }
+
+    .locate-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* ---- STORE RESULTS (replaces category cards) ---- */
+    .store-results {
+      margin-bottom: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .store-item {
+      background: var(--white);
+      border-radius: 60px;
+      padding: 0.8rem 1.5rem 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-sm);
+      transition: all 0.2s var(--ease-pop);
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+    }
+
+    .store-item:hover {
+      transform: translateX(6px) rotate(0.5deg);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--cream);
+    }
+
+    .store-info {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .store-icon {
+      background: var(--sunshine);
+      width: 42px;
+      height: 42px;
+      border-radius: 42px;
+      border: 2px solid var(--forest-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest-green);
+      font-size: 1.2rem;
+      box-shadow: 2px 2px 0px var(--forest-green);
+    }
+
+    .store-name {
+      font-weight: 700;
+      color: var(--forest-green);
+      font-size: 1rem;
+    }
+
+    .store-distance {
+      background: var(--cream);
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      border: 2px solid var(--forest-green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .store-distance i {
+      font-size: 0.7rem;
+      color: var(--crisp-carrot);
+    }
+
+    .status-message {
+      text-align: center;
+      padding: 2.5rem 0.5rem;
+      color: var(--forest-green);
+      font-weight: 600;
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--cartoon-shadow-sm);
+      font-size: 1.1rem;
+    }
+
+    /* ---- BENTO GRID LOCATIONS ---- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 230px;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .bento-item {
+      background: var(--cartoon-card);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--cartoon-shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s var(--ease-pop);
+      cursor: pointer;
+    }
+
+    .bento-item:hover {
+      transform: translateY(-6px) rotate(0.8deg);
+      box-shadow: var(--cartoon-shadow-lg);
+    }
+
+    .bento-bg-image {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.4s var(--ease-pop);
+    }
+
+    .bento-item:hover .bento-bg-image {
+      transform: scale(1.08);
+    }
+
+    .bento-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(24, 84, 42, 0.25) 0%, rgba(24, 84, 42, 0.88) 100%);
+      z-index: 1;
+    }
+
+    .bento-content {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-gwarimpa {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    .bento-karu {
+      grid-column: span 5;
+      grid-row: span 1;
+    }
+
+    .bento-jikwoyi {
+      grid-column: span 5;
+      grid-row: span 1;
+    }
+
+    .cartoon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--sunshine);
+      color: var(--forest-green);
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      width: fit-content;
+    }
+
+    .bento-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 0px var(--forest-green);
+    }
+
+    .cartoon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--crisp-carrot);
+      color: var(--white);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+      width: fit-content;
+      text-decoration: none;
+    }
+
+    .cartoon-btn:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    /* ---- ABOUT BENTO SECTION ---- */
+    .about-bento {
+      background: var(--cartoon-card);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: var(--cartoon-shadow-lg);
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .bento-story {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .drawing-icon {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--crisp-carrot);
+      letter-spacing: 2px;
+    }
+
+    .story-header h2 {
+      font-size: 2.2rem;
+      color: var(--forest-green);
+      text-transform: capitalize;
+    }
+
+    .story-header .tagline {
+      display: inline-block;
+      background: var(--sunshine);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 2px solid var(--forest-green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 2px 2px 0px var(--forest-green);
+      margin-top: 6px;
+    }
+
+    .story-text p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .bento-values {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .bento-values span {
+      background: var(--cream);
+      border: 2px solid var(--forest-green);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 2px 2px 0px var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---- CUSTOMER SERVICE SHEET ---- */
+    .cs-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(24, 84, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cs-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cs-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--cream);
+      border-top: var(--cartoon-border);
+      border-left: var(--cartoon-border);
+      border-right: var(--cartoon-border);
+      border-top-left-radius: 36px;
+      border-top-right-radius: 36px;
+      padding: 2rem 2rem 2.5rem;
+      box-shadow: 0px -10px 0px var(--forest-green);
+      z-index: 2001;
+      transition: transform 0.4s var(--ease-pop);
+    }
+
+    .cs-overlay.active .cs-sheet {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sheet-handle {
+      width: 50px;
+      height: 6px;
+      background: var(--forest-green);
+      border-radius: 3px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .sheet-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .close-sheet {
+      background: var(--tomato-burst);
+      color: var(--white);
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .close-sheet:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .cs-step {
+      margin-bottom: 1.2rem;
+    }
+
+    .step-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--crisp-carrot);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--cartoon-shadow-sm);
+      text-align: center;
+    }
+
+    .contact-card .phone-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 0.5rem 0;
+    }
+
+    .contact-card .phone-number i {
+      color: var(--crisp-carrot);
+      font-size: 1.8rem;
+    }
+
+    .contact-card .sub-text {
+      color: #555;
+      font-weight: 500;
+    }
+
+    .cs-action-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      background: var(--kiwi);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-md);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+      margin-top: 1rem;
+    }
+
+    .cs-action-btn:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: var(--cartoon-shadow-lg);
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    /* ---- MEDIA QUERIES ---- */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-cta { justify-content: center; }
+      .hero-image { height: 200px; }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .bento-gwarimpa, .bento-karu, .bento-jikwoyi {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container { padding: 8px 16px; }
+      .brand-name { font-size: 1.2rem; }
+      .container { padding: 0 1rem; }
+      .hero { padding: 1.5rem; }
+      .hero-content h1 { font-size: 1.8rem; }
+      .emoji-big { font-size: 5rem; }
+      .bento-title { font-size: 1.5rem; }
+      .location-search-bar { padding: 0.4rem 0.4rem 0.4rem 1rem; }
+      .locate-btn { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+      .contact-card .phone-number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="drawer-brand">STRETCH<span>BUY</span></div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="active"><i class="fa-solid fa-house" style="margin-right: 12px;"></i> Home</a>
+      <a href="Shop.html"><i class="fa-solid fa-location-dot" style="margin-right: 12px;"></i> Locations</a>
+      <a href="Shop.html"><i class="fa-solid fa-magnifying-glass" style="margin-right: 12px;"></i> Find Stores</a>
+      <a href="about.html"><i class="fa-solid fa-heart" style="margin-right: 12px;"></i> About Us</a>
+    </nav>
+  </div>
+
+  <!-- HEADER NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div class="brand-name">STRETCH<span>BUY</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="Shop.html">Locations</a></li>
+          <li><a href="Shop.html">Find Stores</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Customer Service Button (replaces cart) -->
+        <button class="icon-btn" id="openCsBtn" aria-label="Customer Service">
+          <i class="fa-solid fa-headset"></i>
+          <span class="badge-count" id="csBadge">📞</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BENTO GRID LOCATIONS -->
+    <section id="locations">
+      <div class="section-header">
+        <div class="section-title">
+          Market Spots
+          <span class="title-sticker">Abuja, NG</span>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-item bento-gwarimpa" onclick="openLocation('Gwarimpa')">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" class="bento-bg-image" alt="Gwarimpa Market">
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <div class="cartoon-badge"><i class="fa-solid fa-bolt" style="color: var(--tomato-burst);"></i> 20 Mins Delivery!</div>
+            <div>
+              <div class="bento-title">Gwarimpa Zone</div>
+              <p style="font-size: 0.95rem; opacity: 0.95; margin-top: 4px;">12 Partner Supermarkets</p>
+            </div>
+            <div>
+              <a href="Gwarimpa.html" class="cartoon-btn">Shop Gwarimpa <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-karu" onclick="openLocation('Karu')">
+          <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80" class="bento-bg-image" alt="Karu Supermarket">
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <div class="cartoon-badge" style="background: var(--tomato-burst); color: white;"><i class="fa-solid fa-fire"></i> Hot Expansion</div>
+            <div><div class="bento-title" style="font-size: 1.6rem;">Karu Hub</div></div>
+            <a href="Karu.html" class="cartoon-btn">Explore <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="bento-item bento-jikwoyi" onclick="openLocation('Jikwoyi')">
+          <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=800&q=80" class="bento-bg-image" alt="Jikwoyi Market">
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <div class="cartoon-badge" style="background: var(--kiwi); color: white;"><i class="fa-solid fa-truck"></i> Fast Delivery</div>
+            <div><div class="bento-title" style="font-size: 1.6rem;">Jikwoyi Spot</div></div>
+            <a href="Jikwoyi.html" class="cartoon-btn">Explore <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION SEARCH + STORE RESULTS -->
+    <section id="search">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fa-solid fa-store" style="color: var(--crisp-carrot);"></i> Find stores nearby
+          <span class="title-sticker">Live location</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="location-search-bar">
+        <i class="fas fa-map-pin search-icon"></i>
+        <input type="text" id="locationInput" placeholder="Enter area or use '📍 Locate me'" value="Gwarimpa, Abuja">
+        <button class="locate-btn" id="locateBtn">
+          <i class="fa-solid fa-location-crosshairs"></i> Locate me
+        </button>
+      </div>
+
+      <!-- Store Results Container -->
+      <div id="storeResults" class="store-results">
+        <!-- Dynamic store cards will be rendered here -->
+      </div>
+    </section>
+
+    <!-- ABOUT BENTO -->
+    <section class="about-bento" id="about">
+      <div class="bento-story">
+        <div class="drawing-icon">⏤ ✦</div>
+        <div class="story-header">
+          <h2>about stretchbuy</h2>
+          <span class="tagline"><i class="fa-regular fa-hand-peace"></i> wabi-sabi market</span>
+        </div>
+        <div class="story-text">
+          <p><i class="fa-solid fa-seedling" style="color: var(--kiwi);"></i> <strong>Your neighbourhood market, now online.</strong> StretchBuy brings the soul of Abuja's local markets — the warmth, the bustle, and the honest produce — straight to your door. No plastic perfection, just real groceries and real people.</p>
+          <p><i class="fa-regular fa-message" style="color: var(--crisp-carrot);"></i> We partner directly with trusted supermarkets, corner shops, and farmers in <strong>Gwarimpa, Karu, Jikwoyi</strong>, and beyond. Every delivery is a small thread that stitches community together.</p>
+          <div class="bento-values">
+            <span><i class="fa-regular fa-leaf"></i> Fresh & Local</span>
+            <span><i class="fa-regular fa-clock"></i> Fast Doorstep</span>
+            <span><i class="fa-regular fa-handshake"></i> Trust & Simplicity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOMER SERVICE SHEET -->
+  <div class="cs-overlay" id="csOverlay">
+    <div class="cs-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title"><i class="fa-regular fa-circle-check" style="color: var(--kiwi);"></i> Customer Service</div>
+        <button class="close-sheet" id="closeCsBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="cs-step">
+        <div class="step-label">📞 Reach us directly</div>
+        <div class="contact-card">
+          <div class="phone-number">
+            <i class="fa-solid fa-phone"></i> 0906 140 7613
+          </div>
+          <p class="sub-text"><i class="fa-regular fa-clock"></i> Mon–Sat, 8am – 8pm (WAT)</p>
+          <p class="sub-text" style="margin-top: 0.5rem;"><i class="fa-regular fa-message"></i> Call or WhatsApp — we're here to help!</p>
+        </div>
+      </div>
+
+      <div class="cs-step">
+        <div class="step-label">💬 Quick support</div>
+        <button class="cs-action-btn" onclick="window.location.href='tel:+2349061407613'">
+          <i class="fa-solid fa-phone"></i> Call now
+        </button>
+        <button class="cs-action-btn" style="background: var(--kiwi); margin-top: 0.8rem;" onclick="window.open('https://wa.me/2349061407613', '_blank')">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- MOCK STORE DATABASE ----
+    const stores = [
+      { name: "FreshMart Gwarimpa", area: "Gwarimpa", icon: "fa-solid fa-store", distance: "0.3 km", lat: 9.0765, lng: 7.3986 },
+      { name: "Green Basket Supermarket", area: "Gwarimpa", icon: "fa-solid fa-basket-shopping", distance: "0.8 km", lat: 9.0790, lng: 7.4020 },
+      { name: "Karu City Grocers", area: "Karu", icon: "fa-solid fa-city", distance: "4.2 km", lat: 9.0105, lng: 7.4190 },
+      { name: "Jikwoyi Fresh Hub", area: "Jikwoyi", icon: "fa-solid fa-warehouse", distance: "6.7 km", lat: 9.0050, lng: 7.3620 },
+      { name: "Sunshine Supermarket", area: "Karu", icon: "fa-solid fa-sun", distance: "3.9 km", lat: 9.0150, lng: 7.4250 },
+      { name: "Gwarimpa Choice Store", area: "Gwarimpa", icon: "fa-solid fa-star", distance: "1.1 km", lat: 9.0825, lng: 7.3950 },
+      { name: "Jikwoyi Local Mart", area: "Jikwoyi", icon: "fa-solid fa-shop", distance: "5.8 km", lat: 9.0020, lng: 7.3580 },
+    ];
+
+    // DOM refs
+    const locationInput = document.getElementById('locationInput');
+    const locateBtn = document.getElementById('locateBtn');
+    const storeResults = document.getElementById('storeResults');
+
+    // ---- RENDER STORES ----
+    function renderStores(storeList, searchTerm = '') {
+      if (!storeList || storeList.length === 0) {
+        storeResults.innerHTML = `
+          <div class="status-message">
+            <i class="fa-regular fa-face-frown" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;"></i>
+            No stores found for "${searchTerm || 'this area'}". Try a different location!
+          </div>
+        `;
+        return;
+      }
+
+      storeResults.innerHTML = storeList.map(store => `
+        <div class="store-item" onclick="openLocation('${store.area}')">
+          <div class="store-info">
+            <div class="store-icon"><i class="${store.icon}"></i></div>
+            <span class="store-name">${store.name}</span>
+          </div>
+          <div class="store-distance">
+            <i class="fa-solid fa-location-dot"></i> ${store.distance}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- FILTER STORES BY AREA ----
+    function filterStores(areaQuery) {
+      const q = areaQuery.trim().toLowerCase();
+      if (!q) return stores;
+      let filtered = stores.filter(store => store.area.toLowerCase() === q);
+      if (filtered.length === 0) {
+        filtered = stores.filter(store => 
+          store.area.toLowerCase().includes(q) || 
+          store.name.toLowerCase().includes(q)
+        );
+      }
+      return filtered;
+    }
+
+    // ---- UPDATE RESULTS ----
+    function updateResultsFromInput() {
+      const query = locationInput.value.trim() || 'Gwarimpa';
+      const filtered = filterStores(query);
+      renderStores(filtered, query);
+    }
+
+    // ---- GEOLOCATION ----
+    function handleLocateMe() {
+      const btn = locateBtn;
+      btn.classList.add('loading');
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Locating...';
+
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported. Try entering an area manually.');
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Locate me';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const coords = `${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+          locationInput.value = '📍 ' + coords + ' (near Gwarimpa)';
+          const nearby = stores.filter(store => store.area === 'Gwarimpa');
+          renderStores(nearby.length ? nearby : stores, 'your location');
+          btn.classList.remove('loading');
+          btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Locate me';
+          btn.style.background = 'var(--kiwi)';
+          setTimeout(() => { btn.style.background = ''; }, 800);
+        },
+        (error) => {
+          alert('Could not get location. Please enter an area manually (e.g., Gwarimpa, Karu, Jikwoyi).');
+          btn.classList.remove('loading');
+          btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Locate me';
+          renderStores(stores, 'all areas');
+        },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    }
+
+    // ---- EVENT LISTENERS ----
+    locationInput.addEventListener('input', updateResultsFromInput);
+    locateBtn.addEventListener('click', handleLocateMe);
+
+    // ---- INIT ----
+    (function init() {
+      const defaultArea = 'Gwarimpa';
+      locationInput.value = defaultArea;
+      const filtered = filterStores(defaultArea);
+      renderStores(filtered, defaultArea);
+    })();
+
+    // ---- CUSTOMER SERVICE SHEET ----
+    const openCsBtn = document.getElementById('openCsBtn');
+    const csOverlay = document.getElementById('csOverlay');
+    const closeCsBtn = document.getElementById('closeCsBtn');
+
+    function openCs() { csOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeCs() { csOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    openCsBtn.addEventListener('click', openCs);
+    closeCsBtn.addEventListener('click', closeCs);
+    csOverlay.addEventListener('click', (e) => { if (e.target === csOverlay) closeCs(); });
+
+    // ---- HELPER FUNCTIONS ----
+    function openLocation(locationName) {
+      locationInput.value = locationName;
+      const filtered = filterStores(locationName);
+      renderStores(filtered, locationName);
+      document.getElementById('search').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('.bento-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (e.target.closest('a')) return;
+        const titleEl = this.querySelector('.bento-title');
+        if (titleEl) {
+          const area = titleEl.innerText.replace(' Zone', '').replace(' Hub', '').replace(' Spot', '').trim();
+          openLocation(area);
+        }
+      });
+    });
+
+    // ---- MOBILE DRAWER ----
+    const menuToggle = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerClose = document.getElementById('drawerCloseBtn');
+
+    function openDrawer() { drawer.classList.add('open'); drawerOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeDrawer() { drawer.classList.remove('open'); drawerOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+    menuToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+  </script>
+</body>
+</html>

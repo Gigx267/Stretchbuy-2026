@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>About Us – StretchBuy</title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+  <link rel="shortcut icon" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <!-- Icons & Typography -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sunshine: #ffc926;
+      --cream: #f9f3e5;
+      --crisp-carrot: #f96015;
+      --tomato-burst: #d52518;
+      --forest-green: #18542a;
+      --kiwi: #9abc05;
+      --white: #ffffff;
+
+      --cartoon-bg: var(--cream);
+      --cartoon-card: #ffffff;
+      --cartoon-ink: #18542a;
+      --cartoon-border: 3.5px solid var(--forest-green);
+      --cartoon-shadow-sm: 4px 4px 0px var(--forest-green);
+      --cartoon-shadow-md: 6px 6px 0px var(--forest-green);
+      --cartoon-shadow-lg: 10px 10px 0px var(--forest-green);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 50px;
+      --ease-pop: cubic-bezier(0.34, 1.75, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cartoon-bg);
+      color: var(--cartoon-ink);
+      padding-bottom: 80px;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(24, 84, 42, 0.15) 10%, transparent 11%);
+      background-size: 28px 28px;
+      background-position: 0 0;
+    }
+
+    /* ---- HEADER & NAV ---- */
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-container {
+      background: var(--cream);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-md);
+      border-radius: var(--radius-pill);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-pop);
+      position: relative;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-pop);
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--crisp-carrot);
+      border: var(--cartoon-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--white);
+      box-shadow: 2px 2px 0px var(--forest-green);
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--forest-green);
+    }
+
+    .brand-name span {
+      color: var(--crisp-carrot);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--forest-green);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--sunshine);
+      color: var(--forest-green);
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--sunshine);
+      border: var(--cartoon-border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      color: var(--forest-green);
+      box-shadow: var(--cartoon-shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.08) rotate(4deg);
+      background: var(--kiwi);
+      color: var(--white);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--sunshine);
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest-green);
+      cursor: pointer;
+      position: relative;
+      font-size: 1.1rem;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-3px) scale(1.08) rotate(5deg);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--kiwi);
+      color: var(--white);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--tomato-burst);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--forest-green);
+      box-shadow: 1px 1px 0px var(--forest-green);
+    }
+
+    /* ---- MOBILE DRAWER ---- */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 280px;
+      height: 100%;
+      background: var(--cream);
+      border-right: var(--cartoon-border);
+      box-shadow: 8px 0 0 var(--forest-green);
+      padding: 2rem 1.5rem;
+      transition: left 0.4s var(--ease-pop);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .drawer-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .drawer-brand span {
+      color: var(--crisp-carrot);
+    }
+
+    .drawer-close {
+      background: var(--tomato-burst);
+      border: 2px solid var(--forest-green);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      color: var(--white);
+      font-size: 1.1rem;
+      box-shadow: 2px 2px 0px var(--forest-green);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .drawer-close:hover {
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .drawer-nav a {
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--forest-green);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: all 0.2s var(--ease-pop);
+      display: flex;
+      align-items: center;
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a.active {
+      background: var(--sunshine);
+      border: 2px solid var(--forest-green);
+      box-shadow: 3px 3px 0px var(--forest-green);
+      transform: translateX(4px);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(24, 84, 42, 0.4);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9998;
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ---- CONTAINER ---- */
+    .container {
+      max-width: 1100px;
+      margin: 1.5rem auto 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---- ABOUT HERO (cartoon style) ---- */
+    .about-hero {
+      background: var(--cartoon-card);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 3rem 3rem 2.5rem;
+      box-shadow: var(--cartoon-shadow-lg);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::after {
+      content: "🌱";
+      position: absolute;
+      bottom: -20px;
+      right: 20px;
+      font-size: 8rem;
+      opacity: 0.15;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .about-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .about-hero h1 span {
+      color: var(--crisp-carrot);
+      background: var(--sunshine);
+      padding: 0.1rem 1.2rem;
+      border-radius: 60px;
+      border: 2px solid var(--forest-green);
+      box-shadow: 3px 3px 0 var(--forest-green);
+      font-size: 0.7em;
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+
+    .about-hero p.lead {
+      font-size: 1.2rem;
+      max-width: 80%;
+      color: #1e2b3a;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+
+    .stat-item {
+      background: var(--cream);
+      border: 2px solid var(--forest-green);
+      border-radius: 60px;
+      padding: 0.5rem 1.8rem;
+      box-shadow: 3px 3px 0 var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .stat-item i {
+      color: var(--crisp-carrot);
+      font-size: 1.4rem;
+    }
+
+    .stat-item strong {
+      font-size: 1.5rem;
+      color: var(--forest-green);
+      margin-right: 0.2rem;
+    }
+
+    /* ---- MISSION / VISION / VALUES (bento) ---- */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .mission-card {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--cartoon-shadow-sm);
+      transition: all 0.3s var(--ease-pop);
+      text-align: center;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-8px) rotate(0.5deg);
+      box-shadow: var(--cartoon-shadow-lg);
+      background: var(--cream);
+    }
+
+    .mission-card .emoji-big {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-card h3 {
+      font-size: 1.5rem;
+      color: var(--forest-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-card p {
+      color: #2d3a4a;
+      line-height: 1.5;
+    }
+
+    /* ---- STORY SECTION (full width) ---- */
+    .story-section {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 3rem;
+      box-shadow: var(--cartoon-shadow-md);
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .story-section h2 {
+      font-size: 2.2rem;
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+
+    .story-section h2 i {
+      color: var(--crisp-carrot);
+      background: var(--sunshine);
+      border-radius: 50%;
+      padding: 10px;
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0 var(--forest-green);
+    }
+
+    .story-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #1e2b3a;
+      margin-bottom: 1rem;
+    }
+
+    .story-section .signature {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--crisp-carrot);
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---- TEAM (cartoon avatars) ---- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .team-member {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-xl);
+      padding: 1.8rem 1rem;
+      text-align: center;
+      box-shadow: var(--cartoon-shadow-sm);
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .team-member:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--cartoon-shadow-md);
+      background: var(--cream);
+    }
+
+    .team-avatar {
+      font-size: 4rem;
+      filter: drop-shadow(3px 3px 0 var(--forest-green));
+      margin-bottom: 0.2rem;
+    }
+
+    .team-member h4 {
+      font-size: 1.2rem;
+      color: var(--forest-green);
+    }
+
+    .team-member .role {
+      font-size: 0.9rem;
+      background: var(--sunshine);
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      border: 2px solid var(--forest-green);
+      font-weight: 600;
+      margin-top: 4px;
+      box-shadow: 2px 2px 0 var(--forest-green);
+    }
+
+    /* ---- CUSTOMER SERVICE SHEET ---- */
+    .cs-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(24, 84, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cs-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cs-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--cream);
+      border-top: var(--cartoon-border);
+      border-left: var(--cartoon-border);
+      border-right: var(--cartoon-border);
+      border-top-left-radius: 36px;
+      border-top-right-radius: 36px;
+      padding: 2rem 2rem 2.5rem;
+      box-shadow: 0px -10px 0px var(--forest-green);
+      z-index: 2001;
+      transition: transform 0.4s var(--ease-pop);
+    }
+
+    .cs-overlay.active .cs-sheet {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sheet-handle {
+      width: 50px;
+      height: 6px;
+      background: var(--forest-green);
+      border-radius: 3px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .sheet-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .close-sheet {
+      background: var(--tomato-burst);
+      color: var(--white);
+      border: 2px solid var(--forest-green);
+      box-shadow: 2px 2px 0px var(--forest-green);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s var(--ease-pop);
+    }
+
+    .close-sheet:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .cs-step {
+      margin-bottom: 1.2rem;
+    }
+
+    .step-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--crisp-carrot);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: var(--cartoon-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--cartoon-shadow-sm);
+      text-align: center;
+    }
+
+    .contact-card .phone-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 0.5rem 0;
+    }
+
+    .contact-card .phone-number i {
+      color: var(--crisp-carrot);
+      font-size: 1.8rem;
+    }
+
+    .contact-card .sub-text {
+      color: #555;
+      font-weight: 500;
+    }
+
+    .cs-action-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      background: var(--kiwi);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: var(--cartoon-border);
+      box-shadow: var(--cartoon-shadow-md);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-pop);
+      margin-top: 1rem;
+    }
+
+    .cs-action-btn:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: var(--cartoon-shadow-lg);
+      background: var(--sunshine);
+      color: var(--forest-green);
+    }
+
+    /* ---- MEDIA QUERIES ---- */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+
+      .about-hero h1 { font-size: 2.5rem; }
+      .about-hero p.lead { max-width: 100%; }
+
+      .mission-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-hero {
+        padding: 2rem 1.5rem;
+      }
+
+      .about-hero h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .about-stats {
+        gap: 0.8rem;
+      }
+
+      .stat-item {
+        font-size: 0.9rem;
+        padding: 0.3rem 1.2rem;
+      }
+
+      .story-section {
+        padding: 1.8rem;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container { padding: 8px 16px; }
+      .brand-name { font-size: 1.2rem; }
+      .container { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="drawer-brand">STRETCH<span>BUY</span></div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html"><i class="fa-solid fa-house" style="margin-right: 12px;"></i> Home</a>
+      <a href="Shop.html"><i class="fa-solid fa-location-dot" style="margin-right: 12px;"></i> Locations</a>
+      <a href="Shop.html"><i class="fa-solid fa-magnifying-glass" style="margin-right: 12px;"></i> Find Stores</a>
+      <a href="about.html" class="active"><i class="fa-solid fa-heart" style="margin-right: 12px;"></i> About Us</a>
+    </nav>
+  </div>
+
+  <!-- HEADER NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div class="brand-name">STRETCH<span>BUY</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Shop.html">Locations</a></li>
+          <li><a href="Shop.html">Find Stores</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Customer Service Button (replaces cart) -->
+        <button class="icon-btn" id="openCsBtn" aria-label="Customer Service">
+          <i class="fa-solid fa-headset"></i>
+          <span class="badge-count" id="csBadge">📞</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+      <h1>
+        About StretchBuy
+        <span>✨ market</span>
+      </h1>
+      <p class="lead">
+        Your neighbourhood market, now online — bringing the warmth, bustle, 
+        and honest produce of Abuja’s local markets straight to your door.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item"><i class="fa-regular fa-store"></i> <strong>40+</strong> partner stores</div>
+        <div class="stat-item"><i class="fa-regular fa-clock"></i> <strong>45 min</strong> avg. delivery</div>
+        <div class="stat-item"><i class="fa-regular fa-heart"></i> <strong>1.2k+</strong> happy customers</div>
+      </div>
+    </section>
+
+    <!-- MISSION / VISION / VALUES -->
+    <div class="mission-grid">
+      <div class="mission-card">
+        <span class="emoji-big">🌍</span>
+        <h3>Our Mission</h3>
+        <p>To connect every Abuja neighbourhood with fresh, affordable groceries while supporting local vendors and reducing food miles.</p>
+      </div>
+      <div class="mission-card">
+        <span class="emoji-big">👁️</span>
+        <h3>Our Vision</h3>
+        <p>A future where every community has access to quality produce, and local markets thrive through digital inclusion and trust.</p>
+      </div>
+      <div class="mission-card">
+        <span class="emoji-big">💚</span>
+        <h3>Our Values</h3>
+        <p>Freshness, transparency, community first. We believe in real groceries, real people, and real connections — no plastic perfection.</p>
+      </div>
+    </div>
+
+    <!-- STORY SECTION -->
+    <section class="story-section">
+      <h2>
+        <i class="fa-regular fa-message"></i> The StretchBuy Story
+      </h2>
+      <p>
+        <strong>StretchBuy</strong> was born from a simple belief: that the best groceries come from the heart of the community. 
+        We saw how Abuja’s local markets — Gwarimpa, Karu, Jikwoyi — were full of life, fresh produce, and honest traders, 
+        but many people couldn’t easily access them. So we built a bridge.
+      </p>
+      <p>
+        We partner directly with trusted supermarkets, corner shops, and farmers. Our riders are locals who know every shortcut 
+        and every stall. Every delivery is a small thread that stitches community together. No plastic perfection, just real food 
+        and real smiles.
+      </p>
+      <p>
+        Today, we’re proud to serve hundreds of households across Abuja, and we’re just getting started. We’re not just a delivery 
+        app — we’re a neighbourhood market, now online.
+      </p>
+      <div class="signature">
+        <i class="fa-regular fa-hand-peace"></i> — The StretchBuy Team
+      </div>
+    </section>
+
+    <!-- TEAM (cartoon style) -->
+    <section style="margin-bottom: 2.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
+        <i class="fa-solid fa-users" style="font-size: 2rem; color: var(--crisp-carrot);"></i>
+        <h2 style="color: var(--forest-green); font-size: 2rem;">Meet the Team</h2>
+        <span class="title-sticker" style="background: var(--kiwi); color: white; border: var(--cartoon-border); padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 700; box-shadow: var(--cartoon-shadow-sm);">cartoon crew</span>
+      </div>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-avatar">🧑🏾‍🍳</div>
+          <h4>Chidi</h4>
+          <span class="role">Market Wiz</span>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">👩🏾‍🌾</div>
+          <h4>Zainab</h4>
+          <span class="role">Village Liaison</span>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🧑🏾‍💻</div>
+          <h4>Kofi</h4>
+          <span class="role">Tech Stretch</span>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🛵</div>
+          <h4>Amara</h4>
+          <span class="role">Rider Captain</span>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🧑🏾‍🤝‍🧑🏾</div>
+          <h4>Femi</h4>
+          <span class="role">Community Heart</span>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🍅</div>
+          <h4>Ngozi</h4>
+          <span class="role">Produce Guru</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK TO HOME (fun button) -->
+    <div style="text-align: center; margin: 2.5rem 0 1.5rem;">
+      <a href="index.html" class="hero-btn" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: var(--radius-pill); font-weight: 700; background: var(--sunshine); color: var(--forest-green); border: var(--cartoon-border); box-shadow: var(--cartoon-shadow-sm); text-decoration: none; transition: all 0.2s var(--ease-pop);">
+        <i class="fa-solid fa-arrow-left"></i> Back to StretchBuy Home
+      </a>
+    </div>
+
+  </main>
+
+  <!-- CUSTOMER SERVICE SHEET -->
+  <div class="cs-overlay" id="csOverlay">
+    <div class="cs-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title"><i class="fa-regular fa-circle-check" style="color: var(--kiwi);"></i> Customer Service</div>
+        <button class="close-sheet" id="closeCsBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="cs-step">
+        <div class="step-label">📞 Reach us directly</div>
+        <div class="contact-card">
+          <div class="phone-number">
+            <i class="fa-solid fa-phone"></i> 0906 140 7613
+          </div>
+          <p class="sub-text"><i class="fa-regular fa-clock"></i> Mon–Sat, 8am – 8pm (WAT)</p>
+          <p class="sub-text" style="margin-top: 0.5rem;"><i class="fa-regular fa-message"></i> Call or WhatsApp — we're here to help!</p>
+        </div>
+      </div>
+
+      <div class="cs-step">
+        <div class="step-label">💬 Quick support</div>
+        <button class="cs-action-btn" onclick="window.location.href='tel:+2349061407613'">
+          <i class="fa-solid fa-phone"></i> Call now
+        </button>
+        <button class="cs-action-btn" style="background: var(--kiwi); margin-top: 0.8rem;" onclick="window.open('https://wa.me/2349061407613', '_blank')">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- MOBILE DRAWER ----
+    const menuToggle = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerClose = document.getElementById('drawerCloseBtn');
+
+    function openDrawer() { drawer.classList.add('open'); drawerOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeDrawer() { drawer.classList.remove('open'); drawerOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+    menuToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // ---- CUSTOMER SERVICE SHEET ----
+    const openCsBtn = document.getElementById('openCsBtn');
+    const csOverlay = document.getElementById('csOverlay');
+    const closeCsBtn = document.getElementById('closeCsBtn');
+
+    function openCs() { csOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeCs() { csOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    openCsBtn.addEventListener('click', openCs);
+    closeCsBtn.addEventListener('click', closeCs);
+    csOverlay.addEventListener('click', (e) => { if (e.target === csOverlay) closeCs(); });
+
+    // ---- BADGE COUNT (just for fun) ----
+    // keep the badge as a telephone emoji
+  </script>
+
+</body>
+</html>
